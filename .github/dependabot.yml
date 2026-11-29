@@ -4,6 +4,13 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: "/"
+    # path_sync copies these workflows from one source, and Dependabot updates them there.
+    exclude-paths:
+      - .github/workflows/dependencyTests.yml
+      - .github/workflows/githubRelease.yml
+      - .github/workflows/pypiRelease.yml
+      - .github/workflows/pythonTests.yml
+      - .github/workflows/updateCitation.yml
     schedule:
       interval: monthly
 # === OK_EDIT: path-sync hunterhogan ===

@@ -313,3 +313,6 @@ truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on 
 [tool.updateCitation]
 filenameCitationDOTcff = "CITATION.cff"
 pathFilenameCitationSSOT = "citations/CITATION.cff"
+
+[tool.uv.dependency-groups]
+development = { requires-python = ">=3.14" }
