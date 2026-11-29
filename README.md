@@ -1,3 +1,4 @@
+<!-- path-sync copy -n hunterhogan -->
 # Z0Z_tools
 
 Typed Cython utilities for iterators, mappings, and function composition. The distribution
@@ -63,13 +64,15 @@ generate and build the package. `development` installs only on Python 3.14 or la
 3. [toolz-stubs](https://github.com/mgrinshpon/toolz-stubs)
 4. [cytoolz-stubs](https://github.com/OutSquareCapital/cytoolz-stubs)
 
+<!-- === DO_NOT_EDIT: path-sync hunterhogan === -->
 ## My recovery
 
-[![Static Badge](https://img.shields.io/badge/2011_August-Homeless_since-blue?style=flat)](https://HunterThinks.com/support)
-[![CC-BY-NC-4.0](https://raw.githubusercontent.com/hunterhogan/Z0Z_tools/refs/heads/main/.github/CC-BY-NC-4.0.png)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![2011 August: Homeless since](https://img.shields.io/badge/2011_August-Homeless_since-blue?style=flat)](https://HunterThinks.com/support)
+![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-blue.svg)
 
-By law, authors retain their copyrights unless they grant exceptions. The [Attribution-NonCommercial 4.0 International Deed](https://github.com/hunterhogan/Z0Z_tools#License-1-ov-file) outlines how you may use this work.
+By law, authors retain their copyrights unless they grant exceptions. The Creative Commons Attribution-NonCommercial 4.0 International Deed outlines how you may use this work.
 
 The restriction on commercial use (without a license) limits advantage-taking, unjust enrichment, and exploitation. You would be morally wrong if you were to enrich yourself by using this work while I am denied healthcare, housing, security of property, and the safety of my person.
 
 To obtain and retain the right to use this work, you incur the cost of attributing the work to me. Your nominal cost might accrue as a benefit that mitigates my suffering or saves my life.
+<!-- === OK_EDIT: path-sync hunterhogan === -->
