@@ -3,11 +3,9 @@ from __future__ import annotations
 
 from astToolkit import Be, Grab, IfThis, Make, NodeChanger, NodeTourist, Then
 from astToolkit.filesystem import parsePathFilename2astModule, write_astModule
-from copy import deepcopy
 from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING
-from Z0Z_tools.astTransformations._theSSOT import settingsWrite_astModule
 
 if TYPE_CHECKING:
 	from collections.abc import Iterable
@@ -55,14 +53,7 @@ def exportStub(settingsPackageSource: PackageSettings, settingsPackageDuplicate:
 
 	NodeChanger(Be.Module, Grab.bodyAttribute(boxOfImports.__add__)).visit(astModule)
 
-	settingsWriteStub_astModule = deepcopy(settingsWrite_astModule)
-	settingsWriteStub_astModule['autoflake']['ignore_init_module_imports'] = False
-	settingsWriteStub_astModule['autoflake']['remove_all_unused_imports'] = True
-	return write_astModule(
-		astModule,
-		settingsPackageDuplicate.pathPackage / Path(filename).with_suffix('.pyi'),
-		settingsWriteStub_astModule,
-	)
+	return write_astModule(astModule, settingsPackageDuplicate.pathPackage / Path(filename).with_suffix('.pyi'))
 
 def exportStubs(
 	settingsPackageSource: PackageSettings,

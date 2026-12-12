@@ -6,7 +6,6 @@ from astToolkit.filesystem import parsePathFilename2astModule, write_astModule
 from hunterMakesPy import raiseIfNone
 from pathlib import Path
 from typing import TYPE_CHECKING
-from Z0Z_tools.astTransformations._theSSOT import settingsWrite_astModule
 
 if TYPE_CHECKING:
 	from collections.abc import Callable, Iterable
@@ -28,4 +27,4 @@ def synchronizeTests(settingsPackageSource: PackageSettings, settingsPackageDupl
 			, Grab.moduleAttribute(lambda node: raiseIfNone(node).replace(settingsPackageSource.identifierPackage, settingsPackageDuplicate.identifierPackage, 1))
 		).visit(astModule)
 
-		write_astModule(astModule, settingsPackageDuplicate.pathPackage / relativePathTests / filename, settingsWrite_astModule)
+		write_astModule(astModule, settingsPackageDuplicate.pathPackage / relativePathTests / filename, keepImportsUnused=True)
