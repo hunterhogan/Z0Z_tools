@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "Z0Z_tools"
-version = "4.1.2"
+version = "4.1.3"
 description = "Typed Cython utilities for iterators, mappings, and function composition."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -37,16 +37,16 @@ Repository = "https://github.com/hunterhogan/Z0Z_tools.git"
 [dependency-groups]
 development = [
   "astToolkit>=0.16.0",
-  "cython>=3.0",
+  "cython>=3.0.6",
   "hunterMakesPy>=0.12.0",
-  "pytest-cov",
+  "pytest-cov>=7.0.0",
   "setuptools>=77.0.1",
   { include-group = "testing" },
 ]
-testing = ["hunterMakesPy>=0.12.0", "hypothesis", "pytest>=9.0", "pytest-xdist"]
+testing = ["hunterMakesPy>=0.12.0", "hypothesis>=6.87.1", "pytest>=9.0", "pytest-xdist>=3.3.1"]
 
 [build-system]
-requires = ["cython>=3.0", "setuptools>=77.0.1"]
+requires = ["cython>=3.0.6", "setuptools>=77.0.1"]
 build-backend = "setuptools.build_meta"
 
 [tool.cibuildwheel]
