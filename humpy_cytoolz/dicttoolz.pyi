@@ -1,4 +1,5 @@
 from collections.abc import Callable, Hashable, Iterable, Mapping, MutableMapping
+from humpy_cytoolz.theTypes import CanGetSetitem
 from optype import CanBool, CanGetitem
 from optype.typing import AnyIterable, EmptyIterable
 from typing import Any, Literal, overload, TypeGuard
@@ -54,7 +55,15 @@ def get_in[Key0, Value](keys: tuple[Key0], coll: CanGetitem[Key0, Value], defaul
 @overload
 def get_in[Key0, Value](keys: tuple[Key0], coll: CanGetitem[Key0, Value], default: object = None, *, no_default: Literal[True]) -> Value: ...
 @overload
+def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: Mapping[Key0, Mapping[Key1, Value]], default: object, no_default: Literal[True]) -> Value: ...
+@overload
+def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: Mapping[Key0, Mapping[Key1, Value]], default: object = None, *, no_default: Literal[True]) -> Value: ...
+@overload
+def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: CanGetitem[Key0, CanGetSetitem[Key1, Value]], default: object, no_default: Literal[True]) -> Value: ...
+@overload
 def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: CanGetitem[Key0, CanGetitem[Key1, Value]], default: object, no_default: Literal[True]) -> Value: ...
+@overload
+def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: CanGetitem[Key0, CanGetSetitem[Key1, Value]], default: object = None, *, no_default: Literal[True]) -> Value: ...
 @overload
 def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: CanGetitem[Key0, CanGetitem[Key1, Value]], default: object = None, *, no_default: Literal[True]) -> Value: ...
 @overload
@@ -80,6 +89,22 @@ def get_in[Key0, Value, Value_default](keys: tuple[Key0], coll: CanGetitem[Key0,
 
 @overload
 def get_in[Key0, Value](keys: tuple[Key0], coll: CanGetitem[Key0, Value], default: None = None, no_default: CanBool = False) -> Value | None:
+    ...
+
+@overload
+def get_in[Key0, Key1, Value, Value_default](keys: tuple[Key0, Key1], coll: Mapping[Key0, Mapping[Key1, Value]], default: Value_default, no_default: CanBool = False) -> Value | Value_default:
+    ...
+
+@overload
+def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: Mapping[Key0, Mapping[Key1, Value]], default: None = None, no_default: CanBool = False) -> Value | None:
+    ...
+
+@overload
+def get_in[Key0, Key1, Value, Value_default](keys: tuple[Key0, Key1], coll: CanGetitem[Key0, CanGetSetitem[Key1, Value]], default: Value_default, no_default: CanBool = False) -> Value | Value_default:
+    ...
+
+@overload
+def get_in[Key0, Key1, Value](keys: tuple[Key0, Key1], coll: CanGetitem[Key0, CanGetSetitem[Key1, Value]], default: None = None, no_default: CanBool = False) -> Value | None:
     ...
 
 @overload
