@@ -36,7 +36,6 @@ Repository = "https://github.com/hunterhogan/Z0Z_tools.git"
 
 [dependency-groups]
 development = [
-  "astToolkit>=0.16.0",
   "cython>=3.0.6",
   "hunterMakesPy>=0.12.0",
   "pytest-cov>=7.0.0",
@@ -314,6 +313,3 @@ truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on 
 [tool.updateCitation]
 filenameCitationDOTcff = "CITATION.cff"
 pathFilenameCitationSSOT = "citations/CITATION.cff"
-
-[tool.uv.dependency-groups]
-development = { requires-python = ">=3.14" }

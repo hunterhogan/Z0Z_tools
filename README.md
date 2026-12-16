@@ -54,8 +54,7 @@ pip install -e . --group development
 ```
 
 `testing` supplies what `pytest` needs. `development` includes `testing` and adds the tools that
-generate and build the package. `development` installs only on Python 3.14 or later, because
-`astToolkit` requires it.
+generate and build the package.
 
 ## Sources
 
