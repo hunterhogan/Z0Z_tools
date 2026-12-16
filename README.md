@@ -6,6 +6,12 @@ contains `humpy_cytoolz` and `Z0Z_tools`.
 The audio processing modules previously in this repository now live in
 [`hunterHearsPy`](https://github.com/hunterhogan/hunterHearsPy).
 
+## Status
+
+This package is in development. Its code will move into one new published package with a new
+namespace, tentatively named humpyToolz. Until then, the `humpy_cytoolz` and `Z0Z_tools` import
+paths keep working.
+
 ## humpy_cytoolz
 
 `humpy_cytoolz` is a typed fork of [`cytoolz`](https://github.com/pytoolz/cytoolz). The core modules
@@ -14,11 +20,21 @@ modules.
 
 The Cython implementations and their type stubs are maintained directly. Functions with
 matching maintained implementations use aliases from the standard library or `more-itertools`.
-`humpy_toolz` and `humpy_tlz` remain in the repository as reference sources.
 
 ```python
 from humpy_cytoolz import curry, groupby, merge
 ```
+
+### Standard library `operator` module is "curried"
+
+```python
+from humpy_cytoolz.curried import operator
+```
+
+### Differences from toolz
+
+Open bugs that make a function differ from `toolz` have the
+[`bug` label](https://github.com/hunterhogan/Z0Z_tools/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug).
 
 ## Z0Z_tools utilities
 
@@ -29,12 +45,6 @@ utilities.
 from Z0Z_tools import between吗, exclude, reverseLookup
 ```
 
-## Standard library `operator` module is "curried"
-
-```python
-from humpy_cytoolz.curried import operator
-```
-
 ## Installation
 
 ```bash
@@ -42,6 +52,8 @@ pip install Z0Z_tools
 ```
 
 ## Development
+
+Agents: read [AGENTS.md](AGENTS.md) too.
 
 Dependency groups need pip 25.1 or later. Installing the project builds its Cython extensions.
 
@@ -55,6 +67,36 @@ pip install -e . --group development
 
 `testing` supplies what `pytest` needs. `development` includes `testing` and adds the tools that
 generate and build the package.
+
+### Layout
+
+| Path | Contents |
+| --- | --- |
+| `humpy_cytoolz/*.pyx`, `*.pxd` | Cython implementation and declarations |
+| `humpy_cytoolz/*.c` | C generated from the Cython sources, tracked |
+| `humpy_cytoolz/*.pyi` | Type stubs for the compiled modules |
+| `humpy_cytoolz/curried/` | Curried bindings and the curried `operator` module |
+| `humpy_cytoolz/tests/` | Tests that ship in the wheel |
+| `Z0Z_tools/` | Utilities that need a home |
+| `tests/` | Tests of `Z0Z_tools`, run only from a checkout |
+
+### Tests and CI
+
+- `pytest` runs both test folders.
+- Each pull request runs `pytest` on Ubuntu with the `testing` group, once for each supported
+  Python version. The versions come from `requires-python`.
+- The Dependency Tests workflow runs weekly and when `pyproject.toml` changes. It tests the
+  minimum supported versions of the dependencies.
+
+### Releases
+
+A push to `main` publishes to PyPI when the `version` in `pyproject.toml` is not on PyPI yet.
+cibuildwheel builds the wheels and runs `pytest --pyargs humpy_cytoolz.tests` against each one.
+The release needs every wheel and the source distribution.
+
+### Open work
+
+Open work and known bugs are [GitHub issues](https://github.com/hunterhogan/Z0Z_tools/issues).
 
 ## Sources
 
