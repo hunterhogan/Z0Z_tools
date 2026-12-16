@@ -33,13 +33,8 @@ from humpy_cytoolz.curried import operator
 
 ### Differences from toolz
 
-- `topk` takes its count as a C `Py_ssize_t`, so a count above `sys.maxsize` raises
-  `OverflowError` for every input. `toolz.topk` passes the count to `heapq.nlargest`, which
-  returns every item. Upstream `cytoolz` has the same difference
-  ([pytoolz/cytoolz#252](https://github.com/pytoolz/cytoolz/issues/252)), and Hunter decided not
-  to change it here.
-- Open bugs that make a function differ from `toolz` have the
-  [`bug` label](https://github.com/hunterhogan/Z0Z_tools/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug).
+Open bugs that make a function differ from `toolz` have the
+[`bug` label](https://github.com/hunterhogan/Z0Z_tools/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug).
 
 ## Z0Z_tools utilities
 
