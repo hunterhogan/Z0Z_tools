@@ -8,6 +8,7 @@ updates:
     exclude-paths:
       - .github/workflows/dependencyTests.yml
       - .github/workflows/githubRelease.yml
+      - .github/workflows/linkChecks.yml
       - .github/workflows/pypiRelease.yml
       - .github/workflows/pythonTests.yml
       - .github/workflows/updateCitation.yml
