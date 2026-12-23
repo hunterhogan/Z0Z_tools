@@ -1,9 +1,16 @@
 # Instructions for agents
 
-This repository has the `Z0Z_tools` package. Version 5 has only `Z0Z_tools.documentation`, which makes docstrings
-from data and wraps them. The typed Cython and Python utilities of earlier versions are in the
+This repository has the `Z0Z_tools` package. Its own code is `Z0Z_tools.documentation`, which makes docstrings from data
+and wraps them. The typed Cython and Python utilities of earlier versions are in the
 [humpyToolz repository](https://github.com/hunterhogan/humpyToolz); do work on them there. The releases and issues of
 those versions stay here.
+
+## The old namespaces
+
+`humpy_cytoolz` and the functions of `Z0Z_tools` itself, such as `DOTitems`, import the same names from humpyToolz, so
+that old code works until it changes its imports. Write each one as `from humpyToolz import merge`, not
+`merge as merge` (Hunter): it is then an import and not a re-export, so some linters and type checkers complain about
+code that uses the old name. That tells the user to change to humpyToolz. Don't add new names to these modules.
 
 ## `Z0Z_tools.documentation`
 

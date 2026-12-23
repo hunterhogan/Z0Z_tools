@@ -23,7 +23,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 urls = { Donate = "https://www.patreon.com/integrated", Homepage = "https://github.com/hunterhogan/Z0Z_tools", Issues = "https://github.com/hunterhogan/Z0Z_tools/issues", Repository = "https://github.com/hunterhogan/Z0Z_tools.git" }
-dependencies = ["hunterMakesPy>=0.12.1"]
+dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1"]
 
 [build-system]
 requires = ["setuptools>=77.0.3"]
@@ -219,7 +219,7 @@ skip-magic-trailing-comma = true
 
 [tool.setuptools]
 package-data = { "*" = ["py.typed"] }
-packages = { find = { include = ["Z0Z_tools*"], namespaces = false } }
+packages = { find = { include = ["Z0Z_tools*", "humpy_cytoolz*"], namespaces = false } }
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.tombi.format.rules]
