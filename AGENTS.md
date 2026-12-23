@@ -1,5 +1,25 @@
 # Instructions for agents
 
-Read [README.md](README.md) for the moved package locations. Use the
-[humpyToolz repository](https://github.com/hunterhogan/humpyToolz) for work on the typed Cython and
-Python utilities. This repository holds the historical releases and issues for Z0Z_tools.
+This repository has the `Z0Z_tools` package. Its own code is `Z0Z_tools.documentation`, which makes docstrings from data
+and wraps them. The typed Cython and Python utilities of earlier versions are in the
+[humpyToolz repository](https://github.com/hunterhogan/humpyToolz); do work on them there. The releases and issues of
+those versions stay here.
+
+## The old namespaces
+
+`humpy_cytoolz` and the functions of `Z0Z_tools` itself, such as `DOTitems`, import the same names from humpyToolz, so
+that old code works until it changes its imports. Write each one as `from humpyToolz import merge`, not
+`merge as merge` (Hunter): it is then an import and not a re-export, so some linters and type checkers complain about
+code that uses the old name. That tells the user to change to humpyToolz. Don't add new names to these modules.
+
+## `Z0Z_tools.documentation`
+
+- It has only logic. The text of the docstrings, and the lookups that help to make it, stay in the package that uses
+  the logic, such as [astToolFactory](https://github.com/hunterhogan/astToolFactory).
+- `make1docstring` makes the text of a docstring from a `Docstring`, without wrapping it. `wrapDocstring` wraps the text
+  after the module is parsed, because only then does the docstring have its column.
+- A package gives its settings to both functions as a `DocstringSettings`, or as an instance of a subclass.
+  `ManufacturedPackageSettings` in astToolFactory is a subclass of both `DocstringSettings` and `PackageSettings`, so
+  don't add a field here that has the name of a field of `PackageSettings`.
+- Don't add astToolkit to the dependencies: a `str` and an `ast.Constant` are enough for this logic.
+- `map` has the parameter `strict` since Python 3.14, so `requires-python` can't be lower.
