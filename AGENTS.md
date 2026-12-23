@@ -23,3 +23,10 @@ code that uses the old name. That tells the user to change to humpyToolz. Don't 
   don't add a field here that has the name of a field of `PackageSettings`.
 - Don't add astToolkit to the dependencies: a `str` and an `ast.Constant` are enough for this logic.
 - `map` has the parameter `strict` since Python 3.14, so `requires-python` can't be lower.
+
+## Tests and releases
+
+- A push to `main` publishes the version in `pyproject.toml` to PyPI and makes its GitHub release, if that version does not
+  exist yet and `Python Tests` passes. Change the version only when you want a release.
+- `tests/dataSamples/identifiers.py` records the public names of version 4.1.4. Don't make it again from the current modules:
+  then the test of the old namespaces can't find a missing name.
