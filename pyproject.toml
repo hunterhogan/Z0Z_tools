@@ -25,9 +25,21 @@ classifiers = [
 urls = { Donate = "https://www.patreon.com/integrated", Homepage = "https://github.com/hunterhogan/Z0Z_tools", Issues = "https://github.com/hunterhogan/Z0Z_tools/issues", Repository = "https://github.com/hunterhogan/Z0Z_tools.git" }
 dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1"]
 
+[dependency-groups]
+testing = ["hunterMakesPy>=0.12.1", "pytest>=9.0", "pytest-cov>=7.0.0", "pytest-xdist>=3.8.0"]
+
 [build-system]
 requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
+
+[tool.coverage]
+report = { exclude_also = [
+  "@overload",
+  "^\\s*\\.\\.\\.$",
+  "if __name__ == \"__main__\":",
+  "if TYPE_CHECKING:",
+], ignore_errors = false }
+run = { branch = true, data_file = "tests/coverage/.coverage", omit = ["tests/*"], source = ["."] }
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.isort]
@@ -66,6 +78,15 @@ bad-return = "warn"
 invalid-yield = "warn"
 unnecessary-type-conversion = false
 # === OK_EDIT: path-sync hunterhogan ===
+
+[tool.pytest]
+addopts = ["--color=yes"]
+empty_parameter_set_mark = "fail_at_collect"
+filterwarnings = ["error"]
+log_auto_indent = "On"
+minversion = "9.0"
+strict = true
+testpaths = ["tests"]
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.ruff]
