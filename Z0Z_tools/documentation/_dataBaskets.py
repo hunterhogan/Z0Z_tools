@@ -58,8 +58,42 @@ class Docstring:
 
 @dataclass(slots=True)
 class DocstringSettings:
+	"""Choose the authorship marker, the indentation, and the width of the docstrings of one package.
+
+	(AI generated docstring)
+
+	You can give the same `DocstringSettings` to `make1docstring` and `wrapDocstring`, so that both
+	functions make docstrings for the same package. If a package has more settings, it can use a
+	subclass of `DocstringSettings`.
+	"""
+
 	docstringAIgenerated: str = '(AI generated docstring)'
+	"""The authorship marker of a docstring if AI wrote any part of it.
+
+	(AI generated docstring)
+
+	An empty `str` omits the marker.
+	"""
 	docstringIndent: str = '    '
+	"""One level of indentation in the text from `make1docstring` and in the module that receives it.
+
+	(AI generated docstring)
+
+	`wrapDocstring` uses it to count the levels of indentation. `ast.unparse` indents a module with
+	four spaces.
+	"""
 	docstringIndentation: str = '\t'
+	"""One level of indentation inside a docstring after `wrapDocstring` changes the docstring.
+
+	(AI generated docstring)
+	"""
 	docstringTabSize: int = 4
+	"""The columns of one level of indentation, which count against `docstringWidth`.
+
+	(AI generated docstring)
+	"""
 	docstringWidth: int = 102
+	"""The maximum width of a line that `wrapDocstring` wraps, including its indentation.
+
+	(AI generated docstring)
+	"""

@@ -1,4 +1,17 @@
 # ruff: file-ignore[builtin-import-shadowing]
+"""Import the curried functions of `humpyToolz.curried` from the old location.
+
+(AI generated docstring)
+
+Code that imports from `humpy_cytoolz.curried` still works. In new code, import from
+`humpyToolz.curried`, which has the documentation.
+
+Modules
+-------
+operator
+	Import the functions of the standard module `operator`, curried where that is useful.
+"""
+
 from __future__ import annotations
 
 from humpyToolz.curried import (

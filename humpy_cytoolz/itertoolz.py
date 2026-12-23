@@ -1,3 +1,11 @@
+"""Import the functions and `no_pad` of `humpyToolz.itertoolz` from the old location.
+
+(AI generated docstring)
+
+Code that imports from `humpy_cytoolz.itertoolz` still works. In new code, import from
+`humpyToolz.itertoolz`, which has the documentation.
+"""
+
 from __future__ import annotations
 
 from humpyToolz.itertoolz import (
