@@ -24,20 +24,22 @@ def _wrapLine(line: str, width: int) -> str:
 		, break_long_words=False, break_on_hyphens=False)
 
 def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = settingsDocstring) -> ast.Constant:
-	"""I use this function to wrap a docstring to the width that is left at its column, and to change its indentation.
+	"""Wrap a docstring to the width that is left at its column, and change its indentation.
 
-	A manufactured docstring has one line for each paragraph and entry, and `docstringIndent` for each level of indentation. After
-	`writeModuleToHere` parses the unparsed module, `astConstant` has the column of the docstring, so this function can wrap each
-	line after the summary to the width that is left: `docstringWidth` less the columns that indent the docstring.
-	A wrapped line keeps the indentation of its first line. Code between fences of three backticks has no limit of width, so it
-	keeps its lines. Then each `docstringIndent` becomes `docstringIndentation`, and `ruff format` indents the whole docstring to
-	its column.
+	A docstring from `make1docstring` has one line for each paragraph and entry, and `docstringIndent`
+	for each level of indentation. After you unparse the module and parse the result, `astConstant`
+	has the column of the docstring, so `wrapDocstring` can wrap each line after the summary to the
+	width that is left: `docstringWidth` less the columns that indent the docstring. A wrapped line
+	keeps the indentation of its first line. Code between fences of three backticks has no limit of
+	width, so it keeps its lines. Then each `docstringIndent` becomes `docstringIndentation`. The
+	lines do not have the indentation of the docstring itself, so format the module after you unparse
+	it again. For example, `ruff format` indents the whole docstring to its column.
 
 	Parameters
 	----------
 	astConstant : ast.Constant
 		The value of an `ast.Expr` statement. This function changes only a `str` that has more than one line.
-	settings : ManufacturedPackageSettings = settingsManufacturing
+	settings : DocstringSettings = settingsDocstring
 		The settings of the package that receives the docstring.
 
 	Returns
@@ -65,7 +67,7 @@ def _makeSectionEntries(heading: str, lookupDocuments: dict[str, aDocument], set
 	return _makeSection(heading, '\n'.join(map(_makeEntry, lookupDocuments.keys(), lookupDocuments.values(), repeat(settings))))
 
 def make1docstring(data: Docstring, settings: DocstringSettings = settingsDocstring) -> str:
-	"""I use this function to make the text of a docstring from `data`, one line for each paragraph and entry.
+	"""Make the text of a docstring from `data`, with one line for each paragraph and entry.
 
 	The text is not wrapped, because the width of a line depends on the column of the docstring. `wrapDocstring` wraps the text
 	after the docstring has its column.
@@ -74,7 +76,7 @@ def make1docstring(data: Docstring, settings: DocstringSettings = settingsDocstr
 	----------
 	data : Docstring
 		The parts of the docstring.
-	settings : ManufacturedPackageSettings = settingsManufacturing
+	settings : DocstringSettings = settingsDocstring
 		The settings of the package that receives the docstring.
 
 	Returns
