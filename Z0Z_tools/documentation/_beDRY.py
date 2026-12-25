@@ -12,18 +12,15 @@ if TYPE_CHECKING:
 	from Z0Z_tools.documentation import aDocument, Docstring, DocstringSettings
 	import ast
 
-def _indentLine(line: str, settings: DocstringSettings) -> str:
-	lineText: str = line.lstrip(' ')
-	return settings.docstringIndentation * ((len(line) - len(lineText)) // settings.docstringTabSize) + lineText
-
 def _isFence(line: str) -> bool:
 	return line.lstrip(' ').startswith('```')
 
 def _wrapLine(line: str, width: int, settings: DocstringSettings) -> str:
 	lineText: str = line.lstrip(' ')
-	indentation: str = ' ' * ((len(line) - len(lineText)) // len(settings.docstringIndent) * settings.docstringTabSize)
-	return textwrap.fill(lineText, width, initial_indent=indentation, subsequent_indent=indentation
-		, break_long_words=False, break_on_hyphens=False)
+	levels, spaces = divmod(len(line) - len(lineText), len(settings.docstringIndent))
+	columns: str = ' ' * (levels * settings.docstringTabSize + spaces)
+	return textwrap.indent(textwrap.dedent(textwrap.fill(lineText, width, initial_indent=columns, subsequent_indent=columns
+		, break_long_words=False, break_on_hyphens=False)), settings.docstringIndentation * levels + ' ' * spaces)
 
 def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = settingsDocstring) -> ast.Constant:
 	"""Wrap a docstring to the width that is left at its column, and change its indentation.
@@ -55,8 +52,8 @@ def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = setti
 			astConstant.col_offset // len(settings.docstringIndent) * settings.docstringTabSize)
 		lines: list[str] = body.split('\n')
 		isFence: list[bool] = list(map(_isFence, lines))
-		astConstant.value = '\n'.join(map(_indentLine, [summary, *'\n'.join(map(_wrapLine, lines
-			, map({False: width, True: maxsize}.__getitem__, map(max, accumulate(isFence, bool.__xor__), isFence, strict=True)), repeat(settings))).split('\n')], repeat(settings))) + '\n'
+		astConstant.value = '\n'.join([summary, *map(_wrapLine, lines
+			, map({False: width, True: maxsize}.__getitem__, map(max, accumulate(isFence, bool.__xor__), isFence, strict=True)), repeat(settings))]) + '\n'
 	return astConstant
 
 def _makeSection(heading: str, text: str) -> str:
