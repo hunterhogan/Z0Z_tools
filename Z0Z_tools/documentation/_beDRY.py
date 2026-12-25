@@ -6,7 +6,7 @@ from itertools import accumulate, repeat
 from operator import attrgetter
 from shutil import which
 from sys import maxsize
-from sysconfig import get_path
+from sysconfig import get_path, get_preferred_scheme
 from typing import TYPE_CHECKING
 from Z0Z_tools.documentation import settingsDocstring
 import os
@@ -66,7 +66,8 @@ def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = setti
 
 def _runPydocfmt(pythonSource: str, settings: DocstringSettings, *arguments: str) -> str:
 	#=SIN= `PYTHONUTF8`: pydocfmt reads standard input with the encoding of the platform, which is not UTF-8 on Windows before Python 3.15.
-	return subprocess.run([raiseIfNone(which('pydocfmt', path=get_path('scripts'))), 'check', '--fix', '--exit-zero', '--isolated', '--no-cache'
+	return subprocess.run([raiseIfNone(which('pydocfmt', path=os.pathsep.join((get_path('scripts'), get_path('scripts', get_preferred_scheme('user'))))))
+			, 'check', '--fix', '--isolated', '--no-cache'
 			, f"--line-length={settings.docstringWidth}", f"--indent-width={settings.docstringTabSize}"
 			, f"--indent-style={'tab' if settings.docstringIndentation == '\t' else 'space'}", *arguments, '-']
 		, capture_output=True, check=True, encoding='utf-8', env={**os.environ, 'PYTHONUTF8': '1'}, input=pythonSource).stdout
