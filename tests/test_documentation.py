@@ -57,9 +57,7 @@ def test_make1docstring(data: Docstring, settings: DocstringSettings, expected: 
 	, pytest.param(textEntryFibonacci, 0, DocstringSettings(docstringIndentation='    ', docstringWidth=14)
 		, 'Go north.\n\neast : int\n    13 21 34\n    55 89\n', id='entryFibonacci-column0-indentationSpaces')
 	, pytest.param(textEntryFibonacci, 0, DocstringSettings(docstringTabSize=8, docstringWidth=14)
-		, 'Go north.\n\neast : int\n\t13 21\n\t34 55\n\t89\n', id='entryFibonacci-column0-tabSize8'
-		, marks=pytest.mark.xfail(strict=True
-			, reason='`wrapDocstring` counts the characters of `docstringIndent`, not `docstringTabSize`, for the indentation of a line.'))
+		, 'Go north.\n\neast : int\n\t13 21\n\t34 55\n\t89\n', id='entryFibonacci-column0-tabSize8')
 	, pytest.param('Go north.\n\n```python\nnorth(13, 21,\n    34, 55, 89)\n```\n13 21 34 55 89', 4, DocstringSettings(docstringWidth=14)
 		, 'Go north.\n\n```python\nnorth(13, 21,\n\t34, 55, 89)\n```\n13 21 34\n55 89\n', id='fence-column4-width14')
 	, pytest.param('Go north, then go east, and then go north again.\n\n13 21', 4, DocstringSettings(docstringWidth=14)

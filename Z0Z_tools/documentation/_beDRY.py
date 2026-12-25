@@ -14,13 +14,15 @@ if TYPE_CHECKING:
 
 def _indentLine(line: str, settings: DocstringSettings) -> str:
 	lineText: str = line.lstrip(' ')
-	return settings.docstringIndentation * ((len(line) - len(lineText)) // len(settings.docstringIndent)) + lineText
+	return settings.docstringIndentation * ((len(line) - len(lineText)) // settings.docstringTabSize) + lineText
 
 def _isFence(line: str) -> bool:
 	return line.lstrip(' ').startswith('```')
 
-def _wrapLine(line: str, width: int) -> str:
-	return textwrap.fill(line, width, subsequent_indent=line[0:len(line) - len(line.lstrip(' '))]
+def _wrapLine(line: str, width: int, settings: DocstringSettings) -> str:
+	lineText: str = line.lstrip(' ')
+	indentation: str = ' ' * ((len(line) - len(lineText)) // len(settings.docstringIndent) * settings.docstringTabSize)
+	return textwrap.fill(lineText, width, initial_indent=indentation, subsequent_indent=indentation
 		, break_long_words=False, break_on_hyphens=False)
 
 def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = settingsDocstring) -> ast.Constant:
@@ -54,7 +56,7 @@ def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = setti
 		lines: list[str] = body.split('\n')
 		isFence: list[bool] = list(map(_isFence, lines))
 		astConstant.value = '\n'.join(map(_indentLine, [summary, *'\n'.join(map(_wrapLine, lines
-			, map({False: width, True: maxsize}.__getitem__, map(max, accumulate(isFence, bool.__xor__), isFence, strict=True)), strict=True)).split('\n')], repeat(settings))) + '\n'
+			, map({False: width, True: maxsize}.__getitem__, map(max, accumulate(isFence, bool.__xor__), isFence, strict=True)), repeat(settings))).split('\n')], repeat(settings))) + '\n'
 	return astConstant
 
 def _makeSection(heading: str, text: str) -> str:
