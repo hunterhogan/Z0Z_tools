@@ -1,10 +1,12 @@
-"""Make docstrings from data, and wrap them to the width that is left at their columns.
+"""Make docstrings from data, and wrap the docstrings of a module to the width at their columns.
 
 (AI generated docstring)
 
 You can use this package in a program that generates Python modules. Put the parts of a docstring in a
 `Docstring`, and `make1docstring` makes the text. The width of a line depends on the column of the
-docstring, so `wrapDocstring` wraps the text after the docstring is in the module.
+docstring, so `wrapDocstrings` wraps the text after the docstring is in the source code of the module.
+If the program writes the module with `hunterMakesPy.kitFilesystem.writePython`, `writePython` calls
+`wrapDocstrings`.
 
 Contents
 --------
@@ -19,8 +21,8 @@ Classes
 Functions
 	make1docstring
 		Make the text of a docstring.
-	wrapDocstring
-		Wrap a docstring, and change its indentation.
+	wrapDocstrings
+		Wrap and indent the docstrings in the source code of a module.
 
 Variables
 	settingsDocstring

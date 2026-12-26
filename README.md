@@ -11,19 +11,21 @@ Z0Z_tools does the work in two steps:
 
 - `make1docstring` makes the text from a `Docstring`, which has a field for each part: the summary, the introduction,
   `Parameters`, `Returns`, `Raises`, and other sections.
-- `wrapDocstring` wraps the text after the docstring is in the module. It doesn't wrap code between fences of three
-  backticks.
+- `wrapDocstrings` takes the source code of the whole module, and wraps and indents its docstrings. It doesn't wrap code
+  between fences of three backticks.
 
 ## Add a docstring to a generated function
 
-This example adds a docstring to a function and writes the module to `rectangle.py`:
+This example adds a docstring to a function and writes the module to `rectangle.py`. `writePython` is a function of
+[hunterMakesPy](https://pypi.org/project/hunterMakesPy/) that formats and writes source code. Since version 0.14.0 of
+hunterMakesPy, it calls `wrapDocstrings`, so the example doesn't call it.
 
 ```python
 import ast
 from pathlib import Path
 
 from hunterMakesPy.kitFilesystem import writePython
-from Z0Z_tools.documentation import aDocument, Docstring, make1docstring, wrapDocstring
+from Z0Z_tools import aDocument, Docstring, make1docstring
 
 docstring = Docstring(
     'getArea',
@@ -43,12 +45,6 @@ astModule = ast.parse('def getArea(width: float, height: float) -> float:\n    r
 for node in ast.walk(astModule):
     if isinstance(node, ast.FunctionDef):
         node.body.insert(0, ast.Expr(ast.Constant(make1docstring(docstring))))
-
-# Parse the module again, so that the docstring has its column.
-astModule = ast.parse(ast.unparse(astModule))
-for node in ast.walk(astModule):
-    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
-        wrapDocstring(node.value)
 
 writePython(ast.unparse(astModule), Path('rectangle.py'))
 ```
@@ -79,19 +75,47 @@ def getArea(width: float, height: float) -> float:
     return width * height
 ```
 
-`wrapDocstring` doesn't indent the docstring to its column. In the example, `writePython` does that, because it formats the
-module with `ruff format`.
+## Wrap the docstrings of a module
+
+If your program doesn't use `writePython`, give the source code to `wrapDocstrings`. The result is source code too:
+
+```python
+from Z0Z_tools import DocstringSettings, wrapDocstrings
+
+pythonSource = '''def getArea(width: float, height: float) -> float:
+    """Compute the area of a rectangle.
+
+    You can use the area to find the price of a floor, because shops sell floors by area.
+    """
+    return width * height
+'''
+
+print(wrapDocstrings(pythonSource, DocstringSettings(docstringIndentation='    ', docstringWidth=60)), end='')
+```
+
+```text
+def getArea(width: float, height: float) -> float:
+    """Compute the area of a rectangle.
+
+    You can use the area to find the price of a floor,
+    because shops sell floors by area.
+    """
+    return width * height
+```
+
+`wrapDocstrings` wraps the text of an entry only below a heading that NumPy defines, such as `Parameters`. An entry without a
+heading, or below another heading, can stay too wide.
 
 ## Choose the authorship marker, the indentation, and the width
 
 Each `aDocument` records whether AI wrote its text. The default is `AIgenerated=True`. If AI wrote any part, the docstring has
 the marker `(AI generated docstring)` after the summary.
 
-To change the marker, the indentation, or the width, make a `DocstringSettings`. Give it to `make1docstring` and to
-`wrapDocstring`:
+To change the marker, the indentation, or the width, make a `DocstringSettings`. Give it to `make1docstring`, and also to
+`wrapDocstrings`, or to `writePython` as `settings_docstring`:
 
 ```python
-from Z0Z_tools.documentation import aDocument, Docstring, DocstringSettings, make1docstring
+from Z0Z_tools import aDocument, Docstring, DocstringSettings, make1docstring
 
 settings = DocstringSettings(docstringAIgenerated='(AI wrote this docstring)', docstringWidth=80)
 docstring = Docstring('getArea', summary=aDocument('Compute the area of a rectangle.'))
@@ -110,11 +134,10 @@ An empty `docstringAIgenerated` omits the marker.
 ## Change old imports to humpyToolz
 
 The typed Cython utilities and the Python utilities from this repository have moved to
-[humpyToolz](https://github.com/hunterhogan/humpyToolz). Version 5 of Z0Z_tools installs humpyToolz and imports the same names
-from it, so the public functions of `humpy_cytoolz` and `Z0Z_tools` still work. The private modules of `humpy_cytoolz` and its
-Cython declarations (`.pxd` files) are not in version 5.
+[humpyToolz](https://github.com/hunterhogan/humpyToolz). Version 5 of Z0Z_tools imported the same names from humpyToolz, but
+version 6 doesn't have `humpy_cytoolz` or the old functions of `Z0Z_tools`.
 
-Change the old imports:
+Install humpyToolz, and change the old imports:
 
 ```diff
 -from humpy_cytoolz import merge
@@ -130,11 +153,12 @@ The audio processing modules previously in this repository now live in
 
 ## Installation
 
-Version 5 requires Python 3.14 or later. It installs [humpyToolz](https://pypi.org/project/humpyToolz/) and
-[hunterMakesPy](https://pypi.org/project/hunterMakesPy/).
+Z0Z_tools requires Python 3.12 or later. It installs [humpyToolz](https://pypi.org/project/humpyToolz/),
+[hunterMakesPy](https://pypi.org/project/hunterMakesPy/),
+[pydocformatter](https://pypi.org/project/pydocformatter/), and [Ruff](https://pypi.org/project/ruff/).
 
 ```shell
-pip install "Z0Z_tools>=5"
+pip install "Z0Z_tools>=6"
 ```
 
 <!-- === DO_NOT_EDIT: path-sync hunterhogan === -->
