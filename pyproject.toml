@@ -1,10 +1,10 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "Z0Z_tools"
-version = "5.1.0"
+version = "6.0.0"
 description = "Make docstrings from data, and wrap them for the package that receives them."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 license = "CC-BY-NC-4.0"
 license-files = ["LICEN[CS]E*"]
 authors = [{ name = "Hunter Hogan", email = "HunterHogan@pm.me" }]
@@ -16,14 +16,14 @@ classifiers = [
   "Natural Language :: English",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.15",
   "Topic :: Software Development :: Code Generators",
   "Topic :: Software Development :: Documentation",
   "Typing :: Typed",
 ]
 urls = { Donate = "https://www.patreon.com/integrated", Homepage = "https://github.com/hunterhogan/Z0Z_tools", Issues = "https://github.com/hunterhogan/Z0Z_tools/issues", Repository = "https://github.com/hunterhogan/Z0Z_tools.git" }
-dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1", "pydocformatter>=1.2.1"]
+dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1", "pydocformatter>=1.2.1", "ruff>=0.17.7"]
 
 [dependency-groups]
 testing = ["hunterMakesPy>=0.12.1", "pytest>=9.0", "pytest-cov>=7.0.0", "pytest-xdist>=3.8.0"]
@@ -65,7 +65,6 @@ use_parentheses = true
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.pyrefly]
 enabled-ignores = ["pyrefly"]
-# ignore-errors-in-generated-code = true
 infer-with-first-use = false
 preset = "strict"
 python-platform = "all"
@@ -239,7 +238,7 @@ skip-magic-trailing-comma = true
 
 [tool.setuptools]
 package-data = { "*" = ["py.typed"] }
-packages = { find = { include = ["Z0Z_tools*", "humpy_cytoolz*"], namespaces = false } }
+packages = { find = { include = ["Z0Z_tools*"], namespaces = false } }
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.tombi.format.rules]
@@ -263,9 +262,9 @@ python-platform = "all"
 blanket-ignore-comment = "error"
 missing-override-decorator = "error"
 missing-type-argument = "error"
-possibly-missing-attribute = "warn"  # Might annoy you: ty's docs say this rule produces many false positives.
-possibly-unresolved-reference = "warn"  # Might annoy you: ty's docs say this rule produces many false positives.
-truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on `int | None` or `str | None` even when treating 0 or '' like None is deliberate.
+possibly-missing-attribute = "warn"
+possibly-unresolved-reference = "warn"
+truthiness-test-of-none-union = "warn"
 # === OK_EDIT: path-sync hunterhogan ===
 
 [tool.updateCitation]

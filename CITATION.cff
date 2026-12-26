@@ -4,12 +4,12 @@ authors:
   family-names: Hogan
   email: HunterHogan@pm.me
 cff-version: 1.2.0
-commit: 8f3a025fe468fc874cb8d1e739de1b6ee048ffd0
-date-released: '2026-12-23'
+commit: 54c53b9e982c0916dd6ad89e07441cef5b8d82e4
+date-released: '2026-12-26'
 identifiers:
 - type: url
-  value: https://github.com/hunterhogan/Z0Z_tools/releases/tag/5.0.0
-  description: The URL for Z0Z_tools 5.0.0.
+  value: https://github.com/hunterhogan/Z0Z_tools/releases/tag/6.0.0
+  description: The URL for Z0Z_tools 6.0.0.
 keywords:
 - code generation
 - docstring
@@ -17,8 +17,8 @@ keywords:
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/Z0Z_tools.git
-repository-artifact: https://pypi.org/project/z0z-tools/5.0.0/
-repository-code: https://github.com/hunterhogan/Z0Z_tools/releases/tag/5.0.0
+repository-artifact: https://pypi.org/project/z0z-tools/6.0.0/
+repository-code: https://github.com/hunterhogan/Z0Z_tools/releases/tag/6.0.0
 title: Z0Z_tools
 url: https://github.com/hunterhogan/Z0Z_tools
-version: 5.0.0
+version: 6.0.0

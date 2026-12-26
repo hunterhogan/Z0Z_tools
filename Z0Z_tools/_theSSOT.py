@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from Z0Z_tools.documentation import DocstringSettings
+from Z0Z_tools import DocstringSettings
 
 settingsDocstring: DocstringSettings = DocstringSettings()
 """Provide the default settings of `make1docstring` and `wrapDocstring`.

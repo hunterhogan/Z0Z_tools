@@ -6,7 +6,7 @@ Consumers do not mutate these samples.
 """
 from __future__ import annotations
 
-from Z0Z_tools.documentation import aDocument, Docstring
+from Z0Z_tools import aDocument, Docstring
 
 docstringRectangle: Docstring = Docstring(
 	'getArea'

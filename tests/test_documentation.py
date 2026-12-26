@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from tests import assertEqualTo
 from tests.dataSamples.docstrings import docstringRectangle, textRectangle
-from Z0Z_tools.documentation import (
+from Z0Z_tools import (
 	aDocument, Docstring, DocstringSettings, make1docstring, settingsDocstring, wrapDocstring, wrapDocstrings)
 import ast
 import pytest
