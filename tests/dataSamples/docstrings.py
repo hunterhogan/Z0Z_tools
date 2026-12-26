@@ -29,12 +29,12 @@ You can use the area to compare the amount of paint that each wall needs, or to 
 Parameters
 ----------
 width : float
-    The length of the horizontal side.
+	The length of the horizontal side.
 height : float
-    The length of the vertical side.
+	The length of the vertical side.
 
 Returns
 -------
 area : float
-    The product of `width` and `height`."""
+	The product of `width` and `height`."""
 """`docstringRectangle` with one line for each paragraph and entry."""

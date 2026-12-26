@@ -74,14 +74,6 @@ class DocstringSettings:
 
 	An empty `str` omits the marker.
 	"""
-	docstringIndent: str = '    '
-	"""One level of indentation in the text from `make1docstring` and in the module that receives it.
-
-	(AI generated docstring)
-
-	`wrapDocstring` uses it to count the levels of indentation. `ast.unparse` indents a module with
-	four spaces.
-	"""
 	docstringIndentation: str = '\t'
 	"""One level of indentation inside a docstring after `wrapDocstring` changes the docstring.
 
