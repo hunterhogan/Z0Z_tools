@@ -27,6 +27,59 @@ def _runPydocfmt(pythonSource: str, settings: DocstringSettings, *arguments: str
 		, capture_output=True, check=True, encoding='utf-8', env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1'}, input=pythonSource).stdout
 
 def wrapDocstrings(pythonSource: str, settings: DocstringSettings = settingsDocstring) -> str:
+	r"""Wrap and indent the docstrings in the source code of a module.
+
+	(AI generated docstring)
+
+	You can give the docstrings of a generated module their final layout, because the source code
+	shows the column of each docstring. `wrapDocstrings` joins the lines of each paragraph, wraps the
+	paragraph to the width that is left at the column, and indents the docstring to match the code
+	around it. It also does this to a docstring after a variable or after an attribute of a class.
+	Code between fences of three backticks keeps its lines. The result is source code, so you do not
+	need to parse the module again.
+
+	`hunterMakesPy.kitFilesystem.writePython` calls `wrapDocstrings` with the settings in
+	`settings_docstring`. A program that uses `writePython` does not need to call `wrapDocstrings`.
+
+	Parameters
+	----------
+	pythonSource : str
+		The source code of the whole module. If a line ends with CRLF, every line of the result ends
+		with CRLF.
+	settings : DocstringSettings = settingsDocstring
+		The settings of the package that receives the module. `wrapDocstrings` uses
+		`docstringIndentation`, `docstringTabSize`, and `docstringWidth`. Give the same settings to
+		`make1docstring`, so that the indentation is the same.
+
+	Returns
+	-------
+	pythonSourceWrapped : str
+		The source code with the changed docstrings. The code and all other strings are the same as in
+		`pythonSource`.
+
+	Raises
+	------
+	subprocess.CalledProcessError
+		If Ruff cannot parse `pythonSource`. The attribute `stderr` of the exception is `None`,
+		because Ruff writes the reason to the standard error stream of the program.
+
+	See Also
+	--------
+	`make1docstring`
+		Make the text of a docstring.
+	`DocstringSettings`
+		Choose the indentation and the width.
+
+	Text That Can Stay the Same
+	---------------------------
+	The text of an entry is wrapped, and its indentation is changed to `docstringIndentation`, only
+	below a heading that NumPy defines, such as `Parameters`. An entry without a heading, or below
+	another heading, such as `Suppression Comments`, can stay too wide and can keep its indentation.
+	The additional indentation at other places, such as in a list, can also stay the same.
+
+	If `wrapDocstrings` cannot wrap a docstring, the docstring does not change, and there is no error.
+	An example is a long docstring on one line, in `"` quotes with `\n` escapes.
+	"""
 	#=SIN= Line endings: the standard streams of pydocfmt translate them, which puts a blank line after each line that ends with CRLF.
 	if '\r\n' in pythonSource:
 		return wrapDocstrings(pythonSource.replace('\r\n', '\n'), settings).replace('\n', '\r\n')
@@ -52,8 +105,8 @@ def _makeSectionEntries(heading: str, lookupDocuments: dict[str, aDocument], set
 def make1docstring(data: Docstring, settings: DocstringSettings = settingsDocstring) -> str:
 	"""Make the text of a docstring from `data`, with one line for each paragraph and entry.
 
-	The text is not wrapped, because the width of a line depends on the column of the docstring. `wrapDocstring` wraps the text
-	after the docstring has its column.
+	The text is not wrapped, because the width of a line depends on the column of the docstring.
+	`wrapDocstrings` wraps the text after the docstring is in the source code of a module.
 
 	Parameters
 	----------

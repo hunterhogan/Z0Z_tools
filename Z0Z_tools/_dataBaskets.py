@@ -14,7 +14,8 @@ class aDocument:
 	"""Text of one part of a docstring, and whether AI wrote it."""
 
 	description: str
-	"""The text. New lines are kept, and `wrapDocstring` wraps each long line."""
+	"""The text. `make1docstring` keeps new lines, but `wrapDocstrings` joins the lines of a paragraph
+	before it wraps the paragraph."""
 	subtitle: str = ''
 	"""In an entry of `Parameters` or `Returns`, the type and the default that follow the identifier and the colon. Without a subtitle,
 	the entry has no colon."""
@@ -62,7 +63,7 @@ class DocstringSettings:
 
 	(AI generated docstring)
 
-	You can give the same `DocstringSettings` to `make1docstring` and `wrapDocstring`, so that both
+	You can give the same `DocstringSettings` to `make1docstring` and `wrapDocstrings`, so that both
 	functions make docstrings for the same package. If a package has more settings, it can use a
 	subclass of `DocstringSettings`.
 	"""
@@ -75,9 +76,12 @@ class DocstringSettings:
 	An empty `str` omits the marker.
 	"""
 	docstringIndentation: str = '\t'
-	"""One level of indentation inside a docstring after `wrapDocstring` changes the docstring.
+	"""One level of indentation inside a docstring, from `make1docstring` and from `wrapDocstrings`.
 
 	(AI generated docstring)
+
+	Use a tab, or as many spaces as `docstringTabSize`. `wrapDocstrings` indents with tabs if
+	`docstringIndentation` is a tab, and otherwise with `docstringTabSize` spaces for each level.
 	"""
 	docstringTabSize: int = 4
 	"""The columns of one level of indentation, which count against `docstringWidth`.
@@ -85,7 +89,7 @@ class DocstringSettings:
 	(AI generated docstring)
 	"""
 	docstringWidth: int = 102
-	"""The maximum width of a line that `wrapDocstring` wraps, including its indentation.
+	"""The maximum width of a line that `wrapDocstrings` wraps, including its indentation.
 
 	(AI generated docstring)
 	"""
