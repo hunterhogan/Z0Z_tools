@@ -16,9 +16,12 @@ code that uses the old name. That tells the user to change to humpyToolz. Don't 
 
 - It has only logic. The text of the docstrings, and the lookups that help to make it, stay in the package that uses
   the logic, such as [astToolFactory](https://github.com/hunterhogan/astToolFactory).
-- `make1docstring` makes the text of a docstring from a `Docstring`, without wrapping it. `wrapDocstring` wraps the text
-  after the module is parsed, because only then does the docstring have its column.
-- A package gives its settings to both functions as a `DocstringSettings`, or as an instance of a subclass.
+- `make1docstring` makes the text of a docstring from a `Docstring`, without wrapping it. `wrapDocstrings` takes the source
+  of the whole module, and pydocformatter wraps and indents its docstrings. Don't write code that counts the columns of a
+  docstring. `wrapDocstring` did, and each fix showed the next bug (#171, #175, #176). It stays only for published
+  packages that import it (#178).
+- pydocformatter wraps the text of an entry only below a heading that NumPy defines, such as `Parameters`.
+- A package gives its settings to these functions as a `DocstringSettings`, or as an instance of a subclass.
   `ManufacturedPackageSettings` in astToolFactory is a subclass of both `DocstringSettings` and `PackageSettings`, so
   don't add a field here that has the name of a field of `PackageSettings`.
 - Don't add astToolkit to the dependencies: a `str` and an `ast.Constant` are enough for this logic.

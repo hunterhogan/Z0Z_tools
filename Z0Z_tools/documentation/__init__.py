@@ -36,4 +36,4 @@ from Z0Z_tools.documentation._dataBaskets import aDocument as aDocument, Docstri
 from Z0Z_tools.documentation._theSSOT import settingsDocstring as settingsDocstring
 
 # isort: split
-from Z0Z_tools.documentation._beDRY import make1docstring as make1docstring, wrapDocstring as wrapDocstring
+from Z0Z_tools.documentation._beDRY import make1docstring as make1docstring, wrapDocstring as wrapDocstring, wrapDocstrings as wrapDocstrings

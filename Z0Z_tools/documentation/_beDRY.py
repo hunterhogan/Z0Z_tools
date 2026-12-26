@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+from hunterMakesPy import raiseIfNone
 from inspect import cleandoc
 from itertools import accumulate, repeat
 from operator import attrgetter
+from shutil import which
 from sys import maxsize
+from sysconfig import get_path, get_preferred_scheme
 from typing import TYPE_CHECKING
 from Z0Z_tools.documentation import settingsDocstring
+import os
+#=SIN= `subprocess`: only the command line of pydocformatter is a supported interface.
+# ruff: ignore[suspicious-subprocess-import]
+import subprocess
 import textwrap
 
 if TYPE_CHECKING:
@@ -56,6 +63,21 @@ def wrapDocstring(astConstant: ast.Constant, settings: DocstringSettings = setti
 		astConstant.value = '\n'.join(map(_indentLine, [summary, *'\n'.join(map(_wrapLine, lines
 			, map({False: width, True: maxsize}.__getitem__, map(max, accumulate(isFence, bool.__xor__), isFence, strict=True)), strict=True)).split('\n')], repeat(settings))) + '\n'
 	return astConstant
+
+def _runPydocfmt(pythonSource: str, settings: DocstringSettings, *arguments: str) -> str:
+	#=SIN= `PYTHONUTF8`: pydocfmt reads standard input with the encoding of the platform, which is not UTF-8 on Windows before Python 3.15.
+	return subprocess.run([raiseIfNone(which('pydocfmt', path=os.pathsep.join((get_path('scripts'), get_path('scripts', get_preferred_scheme('user'))))))
+			, 'check', '--fix', '--isolated', '--no-cache'
+			, f"--line-length={settings.docstringWidth}", f"--indent-width={settings.docstringTabSize}"
+			, f"--indent-style={'tab' if settings.docstringIndentation == '\t' else 'space'}", *arguments, '-']
+		, capture_output=True, check=True, encoding='utf-8', env={**os.environ, 'PYTHONUTF8': '1'}, input=pythonSource).stdout
+
+def wrapDocstrings(pythonSource: str, settings: DocstringSettings = settingsDocstring) -> str:
+	#=SIN= Two runs: with the convention 'numpy', pydocfmt 1.2.1 moves code between fences to the column of the docstring, and with 'none',
+	# it does not wrap the text of an entry.
+	return _runPydocfmt(_runPydocfmt(pythonSource, settings
+			, '--docstring-convention=none', '--select=docstring-indentation,docstring-reflow,multiline-closing-quotes-separate-line')
+		, settings, '--docstring-convention=numpy', '--select=docstring-reflow')
 
 def _makeSection(heading: str, text: str) -> str:
 	return f"{heading}\n{'-' * len(heading)}\n{text}"

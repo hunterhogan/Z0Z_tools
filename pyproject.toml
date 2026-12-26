@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "Z0Z_tools"
-version = "5.0.0"
+version = "5.1.0"
 description = "Make docstrings from data, and wrap them for the package that receives them."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -23,7 +23,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 urls = { Donate = "https://www.patreon.com/integrated", Homepage = "https://github.com/hunterhogan/Z0Z_tools", Issues = "https://github.com/hunterhogan/Z0Z_tools/issues", Repository = "https://github.com/hunterhogan/Z0Z_tools.git" }
-dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1"]
+dependencies = ["humpyToolz>=0.2.0", "hunterMakesPy>=0.12.1", "pydocformatter>=1.2.1"]
 
 [dependency-groups]
 testing = ["hunterMakesPy>=0.12.1", "pytest>=9.0", "pytest-cov>=7.0.0", "pytest-xdist>=3.8.0"]
