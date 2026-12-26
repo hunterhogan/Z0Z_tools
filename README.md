@@ -1,7 +1,12 @@
 <!-- path-sync copy -n hunterhogan -->
 # Z0Z_tools
 
+<!-- === DO_NOT_EDIT: path-sync badges === -->
 [![PyPI version](https://img.shields.io/pypi/v/Z0Z_tools)](https://pypi.org/project/Z0Z_tools/)
+[![Python requirement](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fhunterhogan%2FZ0Z_tools%2Fmain%2Fpyproject.toml&logo=python)](https://github.com/hunterhogan/Z0Z_tools/blob/main/pyproject.toml)
+[![PyPI development status](https://img.shields.io/pypi/status/Z0Z_tools)](https://pypi.org/project/Z0Z_tools/)
+[![PyPI typing classification](https://img.shields.io/pypi/types/Z0Z_tools)](https://pypi.org/project/Z0Z_tools/)
+<!-- === OK_EDIT: path-sync badges === -->
 
 Make NumPy-style docstrings from data, and wrap each docstring to the width that is left at its column.
 
