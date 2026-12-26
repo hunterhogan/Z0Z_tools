@@ -87,6 +87,11 @@ markParametrizeWrapDocstrings: pytest.MarkDecorator = pytest.mark.parametrize('p
 		, id='attributeUnindented-column4')
 	, pytest.param('def north():\n\t"""Go north.\n\n\t13 21\n\t34 55 89\n\t144\n\t233 377\n\t"""\n', settingsWidth26
 		, 'def north():\n\t"""Go north.\n\n\t13 21 34 55 89 144 233\n\t377\n\t"""\n', id='paragraphLines4-column4')
+	, pytest.param('"""Go north.\n\n13 21\n34 55 89\n144\n233 377 610\n"""\n', settingsWidth26
+		, '"""Go north.\n\n13 21 34 55 89 144 233 377\n610\n"""\n', id='moduleParagraphLines4-column0')
+	, pytest.param('def north(east):\n\t"""Go north.\n\n\tParameters\n\t----------\n\teast : int\n\t\t13 21\n\t\t34 55\n\t"""\n', settingsWidth26
+		, 'def north(east):\n\t"""Go north.\n\n\tParameters\n\t----------\n\teast : int\n\t\t13 21 34 55\n\t"""\n', id='entryLines2-column4')
+	, pytest.param((sourceSummary := 'def north():\n\t"""Go north."""\n'), settingsWidth26, sourceSummary, id='summary-column4')
 	, pytest.param('def north():\n\t"""Go north, then go up and then east."""\n', settingsWidth26
 		, 'def north():\n\t"""Go north, then go\n\tup and then east.\n\t"""\n', id='summaryLong-column4')
 	, pytest.param('def 北():\n\t"""Go 北.\n\n\tΔελφοί Θήβα Σπάρτη Κόρινθος\n\t"""\n\treturn \'Λάρισα\'\n', settingsWidth26
