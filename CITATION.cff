@@ -1,19 +1,19 @@
 abstract: Z0Z_tools is typing, documenting, and improving toolz and cytoolz.
 authors:
-- given-names: Hunter
-  family-names: Hogan
-  email: HunterHogan@pm.me
+  - given-names: Hunter
+    family-names: Hogan
+    email: HunterHogan@pm.me
 cff-version: 1.2.0
 commit: 1c8f0043e92ce27988a172ff171bc09ddd25fdd2
 date-released: '2026-12-26'
 identifiers:
-- type: url
-  value: https://github.com/hunterhogan/Z0Z_tools/releases/tag/6.0.0
-  description: The URL for Z0Z_tools 6.0.0.
+  - type: url
+    value: https://github.com/hunterhogan/Z0Z_tools/releases/tag/6.0.0
+    description: The URL for Z0Z_tools 6.0.0.
 keywords:
-- code generation
-- docstring
-- numpydoc
+  - code generation
+  - docstring
+  - numpydoc
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/Z0Z_tools.git

@@ -2,8 +2,8 @@
 
 This repository has the `Z0Z_tools` package. Its own code makes docstrings from data
 and wraps them. The typed Cython and Python utilities of earlier versions are in the
-[humpyToolz repository](https://github.com/hunterhogan/humpyToolz); do work on them there. The releases and issues of
-those versions stay here.
+[humpyToolz repository](https://github.com/hunterhogan/humpyToolz); do work on them there. The releases of those
+versions stay here, and their issues are in humpyToolz.
 
 ## The docstring functions
 
